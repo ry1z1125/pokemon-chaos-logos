@@ -1,0 +1,25 @@
+# OS / エディタ一時ファイル
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 開発メモ・解析資料・下書き（公開リポジトリに入れない）
+notes/
+drafts/
+analysis/
+*.rom
+*.gba
+*.sav
+
+# 秘密情報・ローカル設定
+.env
+.env.*
+secrets/
+*.local.json
+
+# 未公開DLC・配布コード（別配信・非公開管理にする場合）
+data/dlc1/
+data/dlc2/
+data/gifts/
