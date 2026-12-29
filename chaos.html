@@ -5,13 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ポケットモンスター カオス</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/battle.css" />
+  <link rel="stylesheet" href="./css/effects.css" />
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 24px; background: #1c0b0b; color: #fff;">
-  <h1>ポケットモンスター カオス</h1>
-  <p>起動テストOK（VERSION: chaos）</p>
-  <a href="./index.html" style="color: #ff8a80;">← トップに戻る</a>
+<body>
+  <div class="app-shell" data-battle-app>
+    <header style="padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; background: #1c0b0b;">
+      <strong style="font-size: 14px;">ポケットモンスター カオス</strong>
+      <a href="./index.html" style="color: #ff8a80; font-size: 12px; text-decoration: none;">← トップ</a>
+    </header>
+
+    <div class="battle-stage">
+      <img class="pokemon-sprite enemy" data-sprite="enemy" alt="" />
+      <img class="pokemon-sprite player" data-sprite="player" alt="" />
+    </div>
+
+    <div style="padding: 8px 12px; display: grid; gap: 6px;">
+      <div>
+        <small>相手 HP: <span data-hp-text="enemy">-</span></small>
+        <div class="hp-bar-track"><div class="hp-bar-fill" data-hp-fill="enemy"></div></div>
+      </div>
+      <div>
+        <small>自分 HP: <span data-hp-text="player">-</span></small>
+        <div class="hp-bar-track"><div class="hp-bar-fill" data-hp-fill="player"></div></div>
+      </div>
+    </div>
+
+    <div class="battle-controls">
+      <button type="button" class="burst-toggle-btn" data-burst-toggle>ソウル・バースト</button>
+      <div data-move-grid style="grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;"></div>
+    </div>
+
+    <div class="battle-log" data-battle-log></div>
+  </div>
+
   <script>
     window.APP_VERSION = "chaos";
   </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

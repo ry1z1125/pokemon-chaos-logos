@@ -1,0 +1,18 @@
+{
+  "version": "chaos",
+  "title": "ポケットモンスター カオス",
+  "saveKey": "pcl_save_chaos",
+  "encounters": {
+    "route_01": [
+      { "pokemonId": "001", "rate": 50 },
+      { "pokemonId": "003", "rate": 50 }
+    ]
+  },
+  "legendaryEvent": {
+    "altar_boss": "150",
+    "bgm": "bgm_chaos_legend.mp3"
+  },
+  "shopOverride": {
+    "featuredItem": "soul_lens"
+  }
+}

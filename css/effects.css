@@ -1,0 +1,28 @@
+@keyframes lungePlayer {
+  0% { transform: translate(0, 0) scaleX(-1); }
+  45% { transform: translate(42px, -18px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(-1); }
+}
+
+@keyframes lungeEnemy {
+  0% { transform: translate(0, 0); }
+  45% { transform: translate(-42px, 18px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes hitFlash {
+  0%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes burstAura {
+  0% { filter: drop-shadow(0 0 0px rgba(255, 200, 50, 0)); }
+  50% { filter: drop-shadow(0 0 18px rgba(255, 120, 40, 0.95)); }
+  100% { filter: drop-shadow(0 0 6px rgba(255, 200, 50, 0.6)); }
+}
+
+.anim-lunge-player { animation: lungePlayer 0.35s ease; }
+.anim-lunge-enemy { animation: lungeEnemy 0.35s ease; }
+.anim-hit { animation: hitFlash 0.35s linear; }
+.anim-burst-aura { animation: burstAura 0.9s ease-in-out infinite; }

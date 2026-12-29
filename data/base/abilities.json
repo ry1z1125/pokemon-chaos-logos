@@ -1,0 +1,7 @@
+{
+  "nessho": { "id": "nessho", "name": "ねっしょう", "description": "HP1/2以下で攻撃1.3倍。" },
+  "suimenkyo": { "id": "suimenkyo", "name": "すいめんきょう", "description": "相手のバースト攻撃のダメージを半減する。" },
+  "kyomeishin": { "id": "kyomeishin", "name": "きょうめいしん", "description": "相手がソウル・バーストを使うと自分の素早さが1段階上がる。" },
+  "jiku_no_kusabi": { "id": "jiku_no_kusabi", "name": "じくうのくさび", "description": "相手の素早さ上昇を無効化する。" },
+  "rekka_no_kodou": { "id": "rekka_no_kodou", "name": "れっかのこどう", "description": "HP1/2以下で毎ターン攻撃が1段階上がる。" }
+}

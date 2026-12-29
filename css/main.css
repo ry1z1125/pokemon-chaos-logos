@@ -1,0 +1,29 @@
+:root {
+  --bg-dark: #0e1116;
+  --panel-bg: #181d26;
+  --text-main: #f4f6fa;
+  --chaos-accent: #e04836;
+  --logos-accent: #2f80ed;
+  --hp-green: #2ecc71;
+  --hp-yellow: #f1c40f;
+  --hp-red: #e74c3c;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  background: var(--panel-bg);
+  display: flex;
+  flex-direction: column;
+}

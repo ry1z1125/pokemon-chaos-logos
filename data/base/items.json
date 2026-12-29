@@ -1,0 +1,5 @@
+{
+  "soul_lens": { "id": "soul_lens", "name": "ソウルレンズ", "consumable": true, "description": "HP満タン時に攻撃バーストを使うと威力1.5倍になる。" },
+  "break_guard": { "id": "break_guard", "name": "ブレイクガード", "consumable": true, "description": "相手の攻撃バーストのダメージを半減し、急所とまもる貫通ダメージを無効化する。" },
+  "nebari_band": { "id": "nebari_band", "name": "ねばりのバンド", "consumable": true, "description": "HP赤ゲージ（1/3以下）の時、相手の先制技を1度だけ無効化する。" }
+}

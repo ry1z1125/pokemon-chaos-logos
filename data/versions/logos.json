@@ -1,0 +1,18 @@
+{
+  "version": "logos",
+  "title": "ポケットモンスター ロゴス",
+  "saveKey": "pcl_save_logos",
+  "encounters": {
+    "route_01": [
+      { "pokemonId": "002", "rate": 50 },
+      { "pokemonId": "003", "rate": 50 }
+    ]
+  },
+  "legendaryEvent": {
+    "altar_boss": "151",
+    "bgm": "bgm_logos_legend.mp3"
+  },
+  "shopOverride": {
+    "featuredItem": "break_guard"
+  }
+}

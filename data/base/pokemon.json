@@ -1,0 +1,37 @@
+{
+  "001": {
+    "id": "001", "name": "レグニオン", "types": ["fire", "fighting"],
+    "baseStats": { "hp": 85, "atk": 115, "def": 80, "spa": 70, "spd": 75, "spe": 105 },
+    "abilities": ["nessho"],
+    "learnset": { "levelUp": [{ "level": 1, "move": "flare_blitz" }, { "level": 1, "move": "counter" }, { "level": 1, "move": "protect" }, { "level": 1, "move": "swords_dance" }], "tm": [] },
+    "sprite": { "frontGif": "001.gif", "frontPng": "001.png" }
+  },
+  "002": {
+    "id": "002", "name": "ルミナーガ", "types": ["water", "fairy"],
+    "baseStats": { "hp": 95, "atk": 70, "def": 95, "spa": 110, "spd": 105, "spe": 80 },
+    "abilities": ["suimenkyo"],
+    "learnset": { "levelUp": [{ "level": 1, "move": "hydro_pump" }, { "level": 1, "move": "solar_beam" }, { "level": 1, "move": "protect" }, { "level": 1, "move": "ember" }], "tm": [] },
+    "sprite": { "frontGif": "002.gif", "frontPng": "002.png" }
+  },
+  "003": {
+    "id": "003", "name": "ヴォイドラス", "types": ["dark", "dragon"],
+    "baseStats": { "hp": 88, "atk": 100, "def": 85, "spa": 100, "spd": 85, "spe": 102 },
+    "abilities": ["kyomeishin"],
+    "learnset": { "levelUp": [{ "level": 1, "move": "sucker_punch" }, { "level": 1, "move": "earthquake" }, { "level": 1, "move": "protect" }, { "level": 1, "move": "swords_dance" }], "tm": [] },
+    "sprite": { "frontGif": "003.gif", "frontPng": "003.png" }
+  },
+  "150": {
+    "id": "150", "name": "イグニヴェイン", "types": ["fire", "dragon"],
+    "baseStats": { "hp": 100, "atk": 135, "def": 90, "spa": 105, "spd": 90, "spe": 100 },
+    "abilities": ["rekka_no_kodou"],
+    "learnset": { "levelUp": [{ "level": 1, "move": "flare_blitz" }, { "level": 1, "move": "earthquake" }, { "level": 1, "move": "fissure" }, { "level": 1, "move": "protect" }], "tm": [] },
+    "sprite": { "frontGif": "150.gif", "frontPng": "150.png" }
+  },
+  "151": {
+    "id": "151", "name": "クロノヴァ", "types": ["psychic", "steel"],
+    "baseStats": { "hp": 100, "atk": 95, "def": 115, "spa": 125, "spd": 115, "spe": 110 },
+    "abilities": ["jiku_no_kusabi"],
+    "learnset": { "levelUp": [{ "level": 1, "move": "hydro_pump" }, { "level": 1, "move": "icicle_spear" }, { "level": 1, "move": "solar_beam" }, { "level": 1, "move": "protect" }], "tm": [] },
+    "sprite": { "frontGif": "151.gif", "frontPng": "151.png" }
+  }
+}
