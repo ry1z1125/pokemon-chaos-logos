@@ -1,0 +1,667 @@
+{
+  "packName": "pokemon-chaos-logos-battle-ui",
+  "version": "5.0.0",
+  "referenceStyle": "Pokemon BW/BW2 x SwSh Iconography (Weather/Terrain/Move Category)",
+  "changesInV4": [
+    "タイプ相性ラベルを『★ちょうばつぐん(4×)』『◎こうかばつぐん(2×)』『○こうかあり(1×)』『△いまひとつ(1/2×)』『▲かなりいまひとつ(1/4×)』『×こうかなし(0×)』へ統一",
+    "剣盾スタイルの技分類マーク（物理／特殊／変化：カラーバッジ・黒線・白線の9PNG）を新規収録し技カードに反映",
+    "戦況確認モーダルで『特性』『持ち物』『バースト』を1行3列のコンパクト表示に変更",
+    "戦況確認モーダルの壁・おいかぜ・ステルスロック等の場効果を『発動時のみ表示』に変更",
+    "添付写真準拠（黒丸＋白抜き）の天候・フィールド・空間アイコンを制作（新天候：濃霧／降灰／霰［雪と両立］、新フィールド：フロスト／メタル）"
+  ],
+  "palette": {
+    "chaos": "#D1424E",
+    "chaos_dark": "#962630",
+    "chaos_soft": "#FDE8EB",
+    "logos": "#2D7FD6",
+    "logos_dark": "#1C569C",
+    "logos_soft": "#E4F0FE",
+    "border": "#263448",
+    "white": "#FFFFFF",
+    "pearl": "#F8FAFD",
+    "band": "#E8EEF5",
+    "bg_light": "#EFF3F8",
+    "bg_dark": "#1B2230",
+    "text": "#1A2638",
+    "text_sub": "#54667E",
+    "track": "#1A2432",
+    "track_inner": "#2C384A",
+    "hp_green": "#44CE72",
+    "hp_green_hi": "#94F2AE",
+    "hp_green_sh": "#26984E",
+    "hp_yellow": "#F4C638",
+    "hp_yellow_hi": "#FFE886",
+    "hp_yellow_sh": "#C48E16",
+    "hp_red": "#EC484E",
+    "hp_red_hi": "#FF9494",
+    "hp_red_sh": "#B0242E",
+    "exp_cyan": "#44B8F6",
+    "exp_cyan_hi": "#9CE0FF",
+    "exp_bg": "#16202E"
+  },
+  "effectivenessPills": {
+    "super4": {
+      "label": "★ちょうばつぐん",
+      "mult": "4×",
+      "bg": "#C42434",
+      "border": "#76101A",
+      "fg": "#FFEE88"
+    },
+    "super": {
+      "label": "◎こうかばつぐん",
+      "mult": "2×",
+      "bg": "#E04838",
+      "border": "#92221A",
+      "fg": "#FFFFFF"
+    },
+    "normal": {
+      "label": "○こうかあり",
+      "mult": "1×",
+      "bg": "#486888",
+      "border": "#2A4058",
+      "fg": "#FFFFFF"
+    },
+    "resist": {
+      "label": "△いまひとつ",
+      "mult": "1/2",
+      "bg": "#6C7E96",
+      "border": "#445266",
+      "fg": "#FFFFFF"
+    },
+    "resist4": {
+      "label": "▲かなりいまひとつ",
+      "mult": "1/4",
+      "bg": "#4A5880",
+      "border": "#2A3452",
+      "fg": "#E0EAFC"
+    },
+    "immune": {
+      "label": "×こうかなし",
+      "mult": "0×",
+      "bg": "#383E48",
+      "border": "#1E222A",
+      "fg": "#E8ECF2"
+    },
+    "status": {
+      "label": "―へんか技",
+      "mult": "",
+      "bg": "#808C9C",
+      "border": "#545E6E",
+      "fg": "#FFFFFF"
+    },
+    "recover": {
+      "label": "―防御・回復",
+      "mult": "",
+      "bg": "#2C76CC",
+      "border": "#184A8C",
+      "fg": "#FFFFFF"
+    }
+  },
+  "moveCategoryIcons": {
+    "physical": {
+      "label": "物理",
+      "badge": "assets/images/ui/battle/category_icons/cat_physical_badge.png",
+      "monoDark": "assets/images/ui/battle/category_icons/cat_physical_mono_dark.png",
+      "monoWhite": "assets/images/ui/battle/category_icons/cat_physical_mono_white.png"
+    },
+    "special": {
+      "label": "特殊",
+      "badge": "assets/images/ui/battle/category_icons/cat_special_badge.png",
+      "monoDark": "assets/images/ui/battle/category_icons/cat_special_mono_dark.png",
+      "monoWhite": "assets/images/ui/battle/category_icons/cat_special_mono_white.png"
+    },
+    "status": {
+      "label": "変化",
+      "badge": "assets/images/ui/battle/category_icons/cat_status_badge.png",
+      "monoDark": "assets/images/ui/battle/category_icons/cat_status_mono_dark.png",
+      "monoWhite": "assets/images/ui/battle/category_icons/cat_status_mono_white.png"
+    }
+  },
+  "weatherIcons": {
+    "weather_sun": {
+      "label": "晴れ",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_sun.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_sun.png",
+      "accentHex": "#E89424"
+    },
+    "weather_harsh_sun": {
+      "label": "快晴",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_harsh_sun.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_harsh_sun.png",
+      "accentHex": "#E06026"
+    },
+    "weather_cloudy": {
+      "label": "曇り",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_cloudy.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_cloudy.png",
+      "accentHex": "#8694A8"
+    },
+    "weather_rain": {
+      "label": "雨",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_rain.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_rain.png",
+      "accentHex": "#3A88DA"
+    },
+    "weather_thunderstorm": {
+      "label": "雷雨",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_thunderstorm.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_thunderstorm.png",
+      "accentHex": "#4C5CA8"
+    },
+    "weather_snow": {
+      "label": "雪",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_snow.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_snow.png",
+      "accentHex": "#6CBADA"
+    },
+    "weather_blizzard": {
+      "label": "吹雪",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_blizzard.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_blizzard.png",
+      "accentHex": "#4C9ECC"
+    },
+    "weather_hail": {
+      "label": "霰（あられ）",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_hail.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_hail.png",
+      "accentHex": "#5690C0"
+    },
+    "weather_sand": {
+      "label": "砂嵐",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_sand.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_sand.png",
+      "accentHex": "#BC8444"
+    },
+    "weather_fog": {
+      "label": "霧",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_fog.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_fog.png",
+      "accentHex": "#94A4B6"
+    },
+    "weather_dense_fog": {
+      "label": "濃霧（のうむ）",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_dense_fog.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_dense_fog.png",
+      "accentHex": "#627284"
+    },
+    "weather_ashfall": {
+      "label": "降灰（こうはい）",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_ashfall.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_ashfall.png",
+      "accentHex": "#6C5A52"
+    },
+    "weather_hail_alt": {
+      "label": "霰（別案B）",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_hail_alt.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_hail_alt.png",
+      "accentHex": "#5690C0"
+    },
+    "weather_ashfall_alt": {
+      "label": "降灰（別案B）",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/weather_ashfall_alt.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/weather_ashfall_alt.png",
+      "accentHex": "#6C5A52"
+    }
+  },
+  "terrainAndRoomIcons": {
+    "terrain_electric": {
+      "label": "エレキF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_electric.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_electric.png",
+      "accentHex": "#DEAE24"
+    },
+    "terrain_grass": {
+      "label": "グラスF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_grass.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_grass.png",
+      "accentHex": "#48A85E"
+    },
+    "terrain_misty": {
+      "label": "ミストF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_misty.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_misty.png",
+      "accentHex": "#DE80C4"
+    },
+    "terrain_psychic": {
+      "label": "サイコF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_psychic.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_psychic.png",
+      "accentHex": "#E2668A"
+    },
+    "terrain_frost": {
+      "label": "フロストF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_frost.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_frost.png",
+      "accentHex": "#4AB2CC"
+    },
+    "terrain_metal": {
+      "label": "メタルF",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/terrain_metal.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/terrain_metal.png",
+      "accentHex": "#68849E"
+    },
+    "room_trick": {
+      "label": "トリックルーム",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/room_trick.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/room_trick.png",
+      "accentHex": "#865EBA"
+    },
+    "none": {
+      "label": "なし",
+      "blackDisc": "assets/images/ui/battle/weather_terrain_icons/black_disc/none.png",
+      "coloredDisc": "assets/images/ui/battle/weather_terrain_icons/colored_disc/none.png",
+      "accentHex": "#909EB2"
+    }
+  },
+  "typeIcons": {
+    "normal": {
+      "name": "ノーマル",
+      "badge": "assets/images/ui/battle/type_icons/badge_normal.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_normal.png",
+      "bg": "#F1F3F6",
+      "border": "#90979F",
+      "lip": "#666D76",
+      "accent": "#90979F",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_normal.png"
+    },
+    "fire": {
+      "name": "ほのお",
+      "badge": "assets/images/ui/battle/type_icons/badge_fire.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_fire.png",
+      "bg": "#FEF0E3",
+      "border": "#EB8E44",
+      "lip": "#BA6222",
+      "accent": "#F19A4E",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_fire.png"
+    },
+    "water": {
+      "name": "みず",
+      "badge": "assets/images/ui/battle/type_icons/badge_water.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_water.png",
+      "bg": "#E7F2FD",
+      "border": "#588DD1",
+      "lip": "#3662A2",
+      "accent": "#588DD1",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_water.png"
+    },
+    "grass": {
+      "name": "くさ",
+      "badge": "assets/images/ui/battle/type_icons/badge_grass.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_grass.png",
+      "bg": "#EAF6E6",
+      "border": "#74AC61",
+      "lip": "#4A7C3E",
+      "accent": "#74AC61",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_grass.png"
+    },
+    "electric": {
+      "name": "でんき",
+      "badge": "assets/images/ui/battle/type_icons/badge_electric.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_electric.png",
+      "bg": "#FEF9E0",
+      "border": "#DEB62E",
+      "lip": "#B08A16",
+      "accent": "#E8C23E",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_electric.png"
+    },
+    "ice": {
+      "name": "こおり",
+      "badge": "assets/images/ui/battle/type_icons/badge_ice.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_ice.png",
+      "bg": "#E6F6F6",
+      "border": "#70B8B8",
+      "lip": "#48888A",
+      "accent": "#7CC0C0",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_ice.png"
+    },
+    "fighting": {
+      "name": "かくとう",
+      "badge": "assets/images/ui/battle/type_icons/badge_fighting.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_fighting.png",
+      "bg": "#FAE9EC",
+      "border": "#C95969",
+      "lip": "#923644",
+      "accent": "#C95969",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_fighting.png"
+    },
+    "poison": {
+      "name": "どく",
+      "badge": "assets/images/ui/battle/type_icons/badge_poison.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_poison.png",
+      "bg": "#F4EAFA",
+      "border": "#A675C4",
+      "lip": "#764A94",
+      "accent": "#A675C4",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_poison.png"
+    },
+    "ground": {
+      "name": "じめん",
+      "badge": "assets/images/ui/battle/type_icons/badge_ground.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_ground.png",
+      "bg": "#F9EDE4",
+      "border": "#D28050",
+      "lip": "#9A562E",
+      "accent": "#D28050",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_ground.png"
+    },
+    "flying": {
+      "name": "ひこう",
+      "badge": "assets/images/ui/battle/type_icons/badge_flying.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_flying.png",
+      "bg": "#ECF1FC",
+      "border": "#8CA2D6",
+      "lip": "#5E72A8",
+      "accent": "#92A8D9",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_flying.png"
+    },
+    "psychic": {
+      "name": "エスパー",
+      "badge": "assets/images/ui/battle/type_icons/badge_psychic.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_psychic.png",
+      "bg": "#FDECEA",
+      "border": "#E8786C",
+      "lip": "#B64E44",
+      "accent": "#EE8276",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_psychic.png"
+    },
+    "bug": {
+      "name": "むし",
+      "badge": "assets/images/ui/battle/type_icons/badge_bug.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_bug.png",
+      "bg": "#F2F7E4",
+      "border": "#94AE3E",
+      "lip": "#6A8026",
+      "accent": "#98B244",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_bug.png"
+    },
+    "rock": {
+      "name": "いわ",
+      "badge": "assets/images/ui/battle/type_icons/badge_rock.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_rock.png",
+      "bg": "#F7F2E7",
+      "border": "#B8A276",
+      "lip": "#887650",
+      "accent": "#C2AE84",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_rock.png"
+    },
+    "ghost": {
+      "name": "ゴースト",
+      "badge": "assets/images/ui/battle/type_icons/badge_ghost.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_ghost.png",
+      "bg": "#E8ECF8",
+      "border": "#566BAC",
+      "lip": "#38487E",
+      "accent": "#566BAC",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_ghost.png"
+    },
+    "dragon": {
+      "name": "ドラゴン",
+      "badge": "assets/images/ui/battle/type_icons/badge_dragon.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_dragon.png",
+      "bg": "#E4EEFC",
+      "border": "#2D6BC2",
+      "lip": "#1C4890",
+      "accent": "#2D6BC2",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_dragon.png"
+    },
+    "dark": {
+      "name": "あく",
+      "badge": "assets/images/ui/battle/type_icons/badge_dark.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_dark.png",
+      "bg": "#EAE9EF",
+      "border": "#595563",
+      "lip": "#383442",
+      "accent": "#595563",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_dark.png"
+    },
+    "steel": {
+      "name": "はがね",
+      "badge": "assets/images/ui/battle/type_icons/badge_steel.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_steel.png",
+      "bg": "#EAF2F6",
+      "border": "#628BA1",
+      "lip": "#426276",
+      "accent": "#628BA1",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_steel.png"
+    },
+    "fairy": {
+      "name": "フェアリー",
+      "badge": "assets/images/ui/battle/type_icons/badge_fairy.png",
+      "glyph": "assets/images/ui/battle/type_icons/glyph_fairy.png",
+      "bg": "#FDEEFC",
+      "border": "#DA8AD6",
+      "lip": "#A85EA6",
+      "accent": "#E298DE",
+      "blankCard": "assets/images/ui/battle/move_cards_blank/move_card_blank_fairy.png"
+    }
+  },
+  "battleStatusModal": {
+    "blankShell": "assets/images/ui/battle/status_modal/battle_status_modal_blank.png",
+    "samplePlayer": "assets/images/ui/battle/status_modal/battle_status_modal_sample_player.png",
+    "sampleEnemy": "assets/images/ui/battle/status_modal/battle_status_modal_sample_enemy.png",
+    "compactTraitsRow": [
+      "ability",
+      "item",
+      "burstStatus"
+    ],
+    "sideFieldEffectsRule": "display only when active (hide unset walls/hazards)"
+  },
+  "hpDisplay": {
+    "player": "numeric (current / max)",
+    "enemy": "percentage (0% faint, 1..99% damaged round-half-up, 100% full)"
+  },
+  "soulBurstRulesRef": {
+    "burst": "通常攻撃技：同優先度内最速（素早さ・トリル無視）／赤ゲージ（1/3以下）最大1.5倍／壁貫通／まもる貫通1/4／怯み無効／急所補正なし",
+    "impact": "特殊攻撃変換：一撃必殺・カウンター系・割合/固定ダメ・溜め技・優先度マイナス攻撃技を同タイプ威力100・命中100（優先度0最速）に変換",
+    "recover": "変化技変換：すべての変化技を優先度+4・完全絶対防御＋HP1/2回復＋状態異常全回復＋低下能力ランク解除に変換"
+  },
+  "changesInV5": [
+    "技説明ポップアップUI（下画面オーバーレイ・4技切替タブ・バーストON変換連動）を新規制作",
+    "タイプ丸バッジ＋透過シルエット、剣盾分類アイコン、威力／命中／PP／優先度4マス、効果範囲ミニ図解6種、追加効果枠、分類タグ20種を収録",
+    "move_flag_icons/（20枚・48x48px透過PNG）および target_diagrams/（6枚・136x84px透過PNG）を追加"
+  ],
+  "moveDescPopup": {
+    "size": [
+      608,
+      612
+    ],
+    "positionInPhone": [
+      16,
+      512
+    ],
+    "blankShell": "assets/images/ui/battle/move_desc_modal/move_desc_popup_blank.png",
+    "blankShellBurst": "assets/images/ui/battle/move_desc_modal/move_desc_popup_burst_blank.png",
+    "samples": {
+      "flare_blitz": "assets/images/ui/battle/move_desc_modal/move_desc_sample_flare_blitz.png",
+      "snarl": "assets/images/ui/battle/move_desc_modal/move_desc_sample_snarl.png",
+      "counter_impact": "assets/images/ui/battle/move_desc_modal/move_desc_sample_counter_impact.png",
+      "protect_recover": "assets/images/ui/battle/move_desc_modal/move_desc_sample_protect_recover.png"
+    },
+    "priorityColors": {
+      "plus4": {
+        "fg": "#2A7AD6",
+        "bg": "#E4F0FE"
+      },
+      "plus1": {
+        "fg": "#24987A",
+        "bg": "#E2F6F0"
+      },
+      "zero": {
+        "fg": "#4A5C72",
+        "bg": "#F2F5F9"
+      },
+      "minus": {
+        "fg": "#744CAE",
+        "bg": "#F0EAFC"
+      }
+    }
+  },
+  "moveFlags": {
+    "contact": {
+      "label": "接触",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_contact.png",
+      "bg": "#FEECE4",
+      "border": "#DE663A",
+      "fg": "#B03A18"
+    },
+    "non_contact": {
+      "label": "非接触",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_non_contact.png",
+      "bg": "#F0F4F8",
+      "border": "#98A6B8",
+      "fg": "#4E5C70"
+    },
+    "sound": {
+      "label": "音",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_sound.png",
+      "bg": "#E2F6F6",
+      "border": "#3AA6AE",
+      "fg": "#186C74"
+    },
+    "pulse": {
+      "label": "波動",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_pulse.png",
+      "bg": "#E4F2FE",
+      "border": "#408ED6",
+      "fg": "#1C5698"
+    },
+    "bullet": {
+      "label": "弾・爆弾",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_bullet.png",
+      "bg": "#FEF4DE",
+      "border": "#D8942A",
+      "fg": "#945C0E"
+    },
+    "punch": {
+      "label": "パンチ",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_punch.png",
+      "bg": "#FCE8EC",
+      "border": "#CE4E60",
+      "fg": "#942638"
+    },
+    "biting": {
+      "label": "牙・あご",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_biting.png",
+      "bg": "#FAEEE2",
+      "border": "#B87240",
+      "fg": "#80441C"
+    },
+    "slicing": {
+      "label": "切る",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_slicing.png",
+      "bg": "#E8F0F8",
+      "border": "#6080A2",
+      "fg": "#304C6C"
+    },
+    "powder": {
+      "label": "粉・胞子",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_powder.png",
+      "bg": "#E8F6E4",
+      "border": "#62A452",
+      "fg": "#346C28"
+    },
+    "wind": {
+      "label": "風",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_wind.png",
+      "bg": "#E8F6F2",
+      "border": "#4AA894",
+      "fg": "#206E60"
+    },
+    "recoil": {
+      "label": "反動あり",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_recoil.png",
+      "bg": "#FDE6EA",
+      "border": "#D24450",
+      "fg": "#9E202C"
+    },
+    "drain": {
+      "label": "吸収",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_drain.png",
+      "bg": "#E4F7EA",
+      "border": "#3EA868",
+      "fg": "#1C703E"
+    },
+    "multihit": {
+      "label": "連続技",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_multihit.png",
+      "bg": "#ECECFC",
+      "border": "#6668C6",
+      "fg": "#3A3A8E"
+    },
+    "sub_bypass": {
+      "label": "身代り貫通",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_sub_bypass.png",
+      "bg": "#F4EAFC",
+      "border": "#9862C6",
+      "fg": "#62308E"
+    },
+    "defrost": {
+      "label": "こおり解除",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_defrost.png",
+      "bg": "#FEF0E0",
+      "border": "#E48436",
+      "fg": "#A24E12"
+    },
+    "protect_ok": {
+      "label": "まもる可",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_protect_ok.png",
+      "bg": "#EEF3F8",
+      "border": "#8494A8",
+      "fg": "#425268"
+    },
+    "protect_brk": {
+      "label": "まもる貫通",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_protect_brk.png",
+      "bg": "#FDE8EA",
+      "border": "#CC3E4C",
+      "fg": "#961C2A"
+    },
+    "charge": {
+      "label": "溜め技",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_charge.png",
+      "bg": "#F8F0E0",
+      "border": "#B88838",
+      "fg": "#7A5214"
+    },
+    "ohko": {
+      "label": "一撃必殺",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_ohko.png",
+      "bg": "#F8E0E4",
+      "border": "#B02432",
+      "fg": "#84121E"
+    },
+    "self_move": {
+      "label": "自分対象",
+      "icon": "assets/images/ui/battle/move_flag_icons/flag_self_move.png",
+      "bg": "#E8F2FE",
+      "border": "#4A8AD4",
+      "fg": "#205498"
+    }
+  },
+  "targetDiagrams": {
+    "single": {
+      "label": "相手1体",
+      "icon": "assets/images/ui/battle/target_diagrams/target_single.png"
+    },
+    "all_foes": {
+      "label": "相手全体",
+      "icon": "assets/images/ui/battle/target_diagrams/target_all_foes.png"
+    },
+    "all_others": {
+      "label": "自分以外全体",
+      "icon": "assets/images/ui/battle/target_diagrams/target_all_others.png"
+    },
+    "self": {
+      "label": "自分",
+      "icon": "assets/images/ui/battle/target_diagrams/target_self.png"
+    },
+    "allies": {
+      "label": "味方全体",
+      "icon": "assets/images/ui/battle/target_diagrams/target_allies.png"
+    },
+    "field": {
+      "label": "場全体",
+      "icon": "assets/images/ui/battle/target_diagrams/target_field.png"
+    }
+  }
+}

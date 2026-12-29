@@ -1,0 +1,609 @@
+{
+  "packName": "pokemon-chaos-logos-menu-ui",
+  "version": "1.0.0",
+  "designType": "TYPE_D_ORIGINAL_FUSION",
+  "iconSpec": {
+    "nativeSize": [
+      18,
+      18
+    ],
+    "recommendedScale": 4,
+    "displaySize": [
+      72,
+      72
+    ],
+    "rendering": "pixelated",
+    "outlineColor": "#000000",
+    "spritesheet1x": "assets/images/ui/menu/spritesheet_menu_icons_18x18.png",
+    "spritesheet4x": "assets/images/ui/menu/spritesheet_menu_icons_72x72.png",
+    "frameCount": 11,
+    "layout": "horizontal"
+  },
+  "buttonSpec": {
+    "bodySize": [
+      388,
+      128
+    ],
+    "faceHeight": 114,
+    "canvasSize": [
+      412,
+      142
+    ],
+    "cornerRadii": {
+      "tl": 22,
+      "tr": 10,
+      "br": 10,
+      "bl": 22
+    },
+    "pocketSlantWidth": {
+      "top": 122,
+      "bottom": 104
+    },
+    "labelFontSize": 28,
+    "labelFontFamily": "Noto Sans CJK JP Bold",
+    "states": [
+      "normal",
+      "selected",
+      "pressed"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "themeColors": {
+    "chaosAccent": "#D1424E",
+    "logosAccent": "#2D7FD6",
+    "light": {
+      "background": "#EFF3F8",
+      "cardNormal": "#FCFDFF",
+      "cardSelected": "#F2F7FF",
+      "cardPressed": "#E1EBF8",
+      "borderNormal": "#2E3E54",
+      "borderSelected": "#264C90",
+      "lipNormal": "#BAC6D6",
+      "textNormal": "#1A2638",
+      "textSelected": "#143878"
+    },
+    "dark": {
+      "background": "#1B2230",
+      "cardNormal": "#263040",
+      "cardSelected": "#283C5C",
+      "cardPressed": "#1C2638",
+      "borderNormal": "#526682",
+      "borderSelected": "#70A8F4",
+      "lipNormal": "#161E2A",
+      "textNormal": "#F2F6FC",
+      "textSelected": "#F2F6FC"
+    }
+  },
+  "mainMenuItems": [
+    {
+      "id": "pokemon",
+      "label": "ポケモン",
+      "placement": "main",
+      "spritesheetIndex": 0,
+      "spritesheetX1x": 0,
+      "spritesheetX4x": 0,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_pokemon_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_pokemon_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_pokemon_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_pokemon_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_pokemon_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_pokemon_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_pokemon_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_pokemon_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#FDEBE0",
+        "pocketDark": "#44302C",
+        "diamondChip": "#EC6230"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "colorCount": 10,
+        "paletteHex": [
+          "#000000",
+          "#2B2B2B",
+          "#802802",
+          "#AB3601",
+          "#5F5F5F",
+          "#D54403",
+          "#FE6D2C",
+          "#BBBBBB",
+          "#FFDB51",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "pokedex",
+      "label": "ポケモン図鑑",
+      "placement": "main",
+      "spritesheetIndex": 1,
+      "spritesheetX1x": 18,
+      "spritesheetX4x": 72,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_pokedex_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_pokedex_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_pokedex_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_pokedex_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_pokedex_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_pokedex_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_pokedex_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_pokedex_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#FAE4E8",
+        "pocketDark": "#4A2A36",
+        "diamondChip": "#D64250"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          0,
+          17,
+          18
+        ],
+        "colorCount": 12,
+        "paletteHex": [
+          "#000000",
+          "#2C3846",
+          "#982A38",
+          "#4A586A",
+          "#62768A",
+          "#D84E58",
+          "#6AA8BA",
+          "#F6828A",
+          "#C6BCB8",
+          "#9ED4E0",
+          "#DAF6FC",
+          "#F4EEEA"
+        ]
+      }
+    },
+    {
+      "id": "bag",
+      "label": "バッグ",
+      "placement": "main",
+      "spritesheetIndex": 2,
+      "spritesheetX1x": 36,
+      "spritesheetX4x": 144,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_bag_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_bag_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_bag_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_bag_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_bag_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_bag_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_bag_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_bag_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#E6EEE2",
+        "pocketDark": "#2E3A30",
+        "diamondChip": "#628670"
+      },
+      "iconStats": {
+        "bbox": [
+          1,
+          0,
+          16,
+          18
+        ],
+        "colorCount": 10,
+        "paletteHex": [
+          "#000000",
+          "#344A41",
+          "#7A402A",
+          "#4E6A5E",
+          "#B06848",
+          "#708E80",
+          "#92AE9F",
+          "#DA9472",
+          "#D6B068",
+          "#F6DEA2"
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "label": "タウンマップ",
+      "placement": "main",
+      "spritesheetIndex": 3,
+      "spritesheetX1x": 54,
+      "spritesheetX4x": 216,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_map_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_map_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_map_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_map_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_map_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_map_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_map_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_map_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#DAF0EE",
+        "pocketDark": "#223E3E",
+        "diamondChip": "#409888"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          1,
+          18,
+          16
+        ],
+        "colorCount": 12,
+        "paletteHex": [
+          "#000000",
+          "#B02E3E",
+          "#5A986A",
+          "#EA585C",
+          "#4E98C8",
+          "#6EB4DC",
+          "#92CA86",
+          "#8ACEEE",
+          "#FFA6A6",
+          "#D2DEEA",
+          "#F8E2A6",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "trainer",
+      "label": "トレーナー",
+      "placement": "main",
+      "spritesheetIndex": 4,
+      "spritesheetX1x": 72,
+      "spritesheetX4x": 288,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_trainer_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_trainer_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_trainer_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_trainer_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_trainer_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_trainer_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_trainer_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_trainer_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#E0ECFC",
+        "pocketDark": "#263854",
+        "diamondChip": "#386AB8"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          1,
+          18,
+          16
+        ],
+        "colorCount": 14,
+        "paletteHex": [
+          "#000000",
+          "#30425C",
+          "#265298",
+          "#3260A6",
+          "#4486D6",
+          "#7086A0",
+          "#5E98E0",
+          "#D48C1C",
+          "#92A4BA",
+          "#FFDB51",
+          "#CAE2F8",
+          "#DAE4F0",
+          "#FFFAE0",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "report",
+      "label": "レポート",
+      "placement": "main",
+      "spritesheetIndex": 5,
+      "spritesheetX1x": 90,
+      "spritesheetX4x": 360,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_report_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_report_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_report_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_report_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_report_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_report_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_report_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_report_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#F6EADC",
+        "pocketDark": "#403026",
+        "diamondChip": "#A86C32"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          1,
+          17,
+          15
+        ],
+        "colorCount": 10,
+        "paletteHex": [
+          "#000000",
+          "#562E12",
+          "#2C3E5E",
+          "#7A481E",
+          "#A86C32",
+          "#6284B8",
+          "#D2924E",
+          "#F6CE5E",
+          "#DEE8F4",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "craft",
+      "label": "ちょうごう",
+      "placement": "main",
+      "spritesheetIndex": 6,
+      "spritesheetX1x": 108,
+      "spritesheetX4x": 432,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_craft_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_craft_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_craft_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_craft_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_craft_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_craft_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_craft_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_craft_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#FCE6F0",
+        "pocketDark": "#4A2C3E",
+        "diamondChip": "#E276A8"
+      },
+      "iconStats": {
+        "bbox": [
+          1,
+          0,
+          16,
+          18
+        ],
+        "colorCount": 9,
+        "paletteHex": [
+          "#000000",
+          "#AA4A76",
+          "#6C7888",
+          "#D66E9E",
+          "#A2AEBE",
+          "#F2A0C6",
+          "#E0E8F0",
+          "#FFE0F0",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "label": "設定",
+      "placement": "main",
+      "spritesheetIndex": 7,
+      "spritesheetX1x": 126,
+      "spritesheetX4x": 504,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_settings_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_settings_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_settings_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_settings_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_settings_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_settings_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_settings_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_settings_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#E4EEFC",
+        "pocketDark": "#2E3C52",
+        "diamondChip": "#769ED6"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "colorCount": 6,
+        "paletteHex": [
+          "#000000",
+          "#4E6484",
+          "#6C86A8",
+          "#A2BCDA",
+          "#E0ECF8",
+          "#FFFFFF"
+        ]
+      }
+    },
+    {
+      "id": "portal",
+      "label": "ポケポータル",
+      "placement": "main",
+      "spritesheetIndex": 8,
+      "spritesheetX1x": 144,
+      "spritesheetX4x": 576,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_portal_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_portal_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_portal_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_portal_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_portal_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_portal_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_portal_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_portal_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#DCF0FC",
+        "pocketDark": "#223A52",
+        "diamondChip": "#52A4D4"
+      },
+      "iconStats": {
+        "bbox": [
+          1,
+          2,
+          16,
+          14
+        ],
+        "colorCount": 8,
+        "paletteHex": [
+          "#000000",
+          "#3E8ABA",
+          "#4A98CA",
+          "#5EAEDA",
+          "#6CB8DC",
+          "#92D6F4",
+          "#D8EEFA",
+          "#F2FAFF"
+        ]
+      }
+    },
+    {
+      "id": "close",
+      "label": "とじる",
+      "placement": "main",
+      "spritesheetIndex": 9,
+      "spritesheetX1x": 162,
+      "spritesheetX4x": 648,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_close_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_close_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_close_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_close_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_close_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_close_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_close_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_close_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#F8E4E8",
+        "pocketDark": "#442C34",
+        "diamondChip": "#B64C5A"
+      },
+      "iconStats": {
+        "bbox": [
+          1,
+          3,
+          16,
+          12
+        ],
+        "colorCount": 6,
+        "paletteHex": [
+          "#000000",
+          "#701C28",
+          "#9E2C3A",
+          "#BE3E4A",
+          "#DA5662",
+          "#F8A4AC"
+        ]
+      }
+    }
+  ],
+  "portalSubMenuItems": [
+    {
+      "id": "gift",
+      "label": "不思議な贈り物",
+      "placement": "portal_submenu",
+      "spritesheetIndex": 10,
+      "spritesheetX1x": 180,
+      "spritesheetX4x": 720,
+      "icon18": "assets/images/ui/menu/icons_18x18/icon_gift_18x18.png",
+      "icon72": "assets/images/ui/menu/icons_72x72_4x/icon_gift_72x72.png",
+      "buttons": {
+        "light": {
+          "normal": "assets/images/ui/menu/buttons_type_d/light/btn_gift_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/light/btn_gift_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/light/btn_gift_pressed.png"
+        },
+        "dark": {
+          "normal": "assets/images/ui/menu/buttons_type_d/dark/btn_gift_normal.png",
+          "selected": "assets/images/ui/menu/buttons_type_d/dark/btn_gift_selected.png",
+          "pressed": "assets/images/ui/menu/buttons_type_d/dark/btn_gift_pressed.png"
+        }
+      },
+      "accent": {
+        "pocketLight": "#F2E4FA",
+        "pocketDark": "#3E2A4C",
+        "diamondChip": "#A852D0"
+      },
+      "iconStats": {
+        "bbox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "colorCount": 10,
+        "paletteHex": [
+          "#000000",
+          "#622482",
+          "#8A3CAE",
+          "#A8620E",
+          "#B25CD6",
+          "#E0981C",
+          "#DA92F4",
+          "#FFDB51",
+          "#FFF098",
+          "#FFFFF6"
+        ]
+      }
+    }
+  ]
+}
