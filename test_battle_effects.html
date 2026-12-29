@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>天候・フィールドエフェクト 動作テスト｜カオス／ロゴス</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f1622;
+      --panel: #192334;
+      --panel-sub: #223047;
+      --border: #334866;
+      --text: #eef4fc;
+      --muted: #98aec8;
+      --chaos: #d1424e;
+      --logos: #2d7fd6;
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .test-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #233248;
+      border-right: 1px solid #233248;
+    }
+
+    /* 上画面：戦闘ステージ（4:3 固定・厳密クリップ） */
+    .stage-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0a0f18;
+      border-bottom: 3px solid var(--border);
+    }
+
+    .stage-accent-bar {
+      display: flex;
+      height: 4px;
+    }
+    .stage-accent-bar .c { flex: 1; background: var(--chaos); }
+    .stage-accent-bar .l { flex: 1; background: var(--logos); }
+
+    .battle-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #b8d2ee;
+    }
+
+    #battle-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* L7: V4風 簡易戦闘UIオーバーレイ（検証用） */
+    .ui-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+    .ui-overlay.is-hidden {
+      opacity: 0;
+    }
+
+    .hp-card {
+      position: absolute;
+      background: rgba(252, 253, 255, 0.96);
+      color: #162233;
+      border: 2px solid #223248;
+      box-shadow: 0 2px 0 rgba(16, 26, 42, 0.25);
+      padding: 5px 8px;
+      font-weight: 700;
+    }
+
+    .hp-card.enemy {
+      top: 8%;
+      left: 3%;
+      width: 56%;
+      border-radius: 4px 10px 4px 6px;
+    }
+
+    .hp-card.player {
+      right: 3%;
+      bottom: 4%;
+      width: 58%;
+      border-color: #c93845;
+      border-radius: 10px 4px 6px 4px;
+    }
+
+    .hp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: clamp(11px, 3vw, 13px);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .hp-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-pill {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f1b736;
+      color: #1a2230;
+      border: 1px solid #9c6f0b;
+    }
+
+    .burst-pill {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #d13b47;
+      color: #fff;
+    }
+
+    .hp-track {
+      flex: 1;
+      height: 8px;
+      background: #141c28;
+      border-radius: 99px;
+      padding: 1px;
+      overflow: hidden;
+    }
+
+    .hp-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .hp-fill.enemy { width: 60%; background: #2ecc71; }
+    .hp-fill.player { width: 26%; background: #e74c3c; }
+
+    .hp-foot {
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #3a4c64;
+    }
+    .hp-card.player .hp-foot {
+      color: #c93845;
+    }
+
+    .hud-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(15, 22, 34, 0.78);
+      color: #e6f0ff;
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(130, 165, 210, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      pointer-events: none;
+    }
+
+    /* 下画面：テスト操作パネル */
+    .controls {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-bar {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #111927;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .status-bar.is-ok { border-color: #2f8f5b; color: #bfead2; }
+    .status-bar.is-err { border-color: #c9414d; color: #ffc6cc; }
+
+    .section {
+      background: var(--panel-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #dce9fa;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .btn-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .btn-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid #41597a;
+      background: #182334;
+      color: #e6f0fc;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.is-active {
+      background: #245796;
+      border-color: #77b5ff;
+      color: #ffffff;
+      box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    button.is-active-terrain {
+      background: #1f6b56;
+      border-color: #6ee0b8;
+      color: #ffffff;
+      box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #cfe0f4;
+    }
+    .slider-row label {
+      min-width: 72px;
+      font-size: 11px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #4aa3ff;
+    }
+    .slider-val {
+      min-width: 36px;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 0 2px 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="test-shell">
+    <!-- 上画面：戦闘ステージ -->
+    <section class="stage-wrap">
+      <div class="battle-stage">
+        <canvas id="battle-canvas" width="320" height="240"></canvas>
+
+        <!-- L7: V4風 簡易UI（表示ON/OFF切替可） -->
+        <div id="ui-overlay" class="ui-overlay">
+          <div class="hp-card enemy">
+            <div class="hp-row">
+              <span>クロノヴァ</span>
+              <span>Lv.50</span>
+            </div>
+            <div class="hp-sub">
+              <span class="status-pill">まひ</span>
+              <div class="hp-track"><div class="hp-fill enemy"></div></div>
+            </div>
+            <div class="hp-foot">
+              <span>残りHP</span>
+              <span>60%</span>
+            </div>
+          </div>
+
+          <div class="hp-card player">
+            <div class="hp-row">
+              <span>レグニオン ♂</span>
+              <span>Lv.50</span>
+            </div>
+            <div class="hp-sub">
+              <span class="burst-pill">最大1.5×</span>
+              <div class="hp-track"><div class="hp-fill player"></div></div>
+            </div>
+            <div class="hp-foot">
+              <span>赤ゲージ覚醒</span>
+              <span>38 / 145</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="hud-badge" class="hud-badge">L2: なし / L5: なし</div>
+      </div>
+      <div class="stage-accent-bar">
+        <div class="c"></div>
+        <div class="l"></div>
+      </div>
+    </section>
+
+    <!-- 下画面：テスト操作UI -->
+    <section class="controls">
+      <div id="status-bar" class="status-bar">manifest.json を読み込み中...</div>
+
+      <!-- 再生・表示ユーティリティ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">表示・再生コントロール</span>
+          <span id="render-mode-meta" class="section-meta">方式: spritesheet</span>
+        </div>
+        <div class="toolbar">
+          <button id="btn-play-toggle" type="button" class="is-active">再生中</button>
+          <button id="btn-step" type="button">+1F送り</button>
+          <button id="btn-ui-toggle" type="button" class="is-active">UI表示</button>
+          <button id="btn-mode-toggle" type="button">連番切替</button>
+        </div>
+        <div class="slider-row">
+          <label for="slider-terrain-alpha">フィールドα</label>
+          <input id="slider-terrain-alpha" type="range" min="0.2" max="1.0" step="0.02" value="0.94" />
+          <span id="val-terrain-alpha" class="slider-val">0.94</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-weather-alpha">天候α</label>
+          <input id="slider-weather-alpha" type="range" min="0.2" max="1.0" step="0.02" value="0.90" />
+          <span id="val-weather-alpha" class="slider-val">0.90</span>
+        </div>
+      </div>
+
+      <!-- フィールド（レイヤー2） -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">フィールド（L2・円形台座統一）</span>
+          <span id="terrain-meta" class="section-meta">none</span>
+        </div>
+        <div id="terrain-buttons" class="btn-grid"></div>
+      </div>
+
+      <!-- 天候（レイヤー5） -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">天候（L5・画面全体）</span>
+          <span id="weather-meta" class="section-meta">none</span>
+        </div>
+        <div id="weather-buttons" class="btn-grid"></div>
+      </div>
+
+      <!-- 同時発生プリセット（6組） -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">同時発生テスト（天候 × フィールド）</span>
+          <span class="section-meta">6 presets</span>
+        </div>
+        <div id="combo-buttons" class="btn-grid cols-2"></div>
+      </div>
+
+      <!-- 背景テーマ切替（視認性・背景耐性テスト） -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">背景テーマ（視認性チェック用）</span>
+          <span id="bg-meta" class="section-meta">v4_day</span>
+        </div>
+        <div id="bg-buttons" class="btn-grid cols-4">
+          <button type="button" data-bg="v4_day" class="is-active">標準昼</button>
+          <button type="button" data-bg="night">夜・洞窟</button>
+          <button type="button" data-bg="snowfield">雪原</button>
+          <button type="button" data-bg="sunset">夕焼け</button>
+        </div>
+      </div>
+
+      <p class="hint">
+        ※ 描画順：L1背景 → L2フィールド → L3影 → L4ポケモン → L5天候 → L7戦闘UI。<br />
+        ※ 切替時は manifest.json 基準のフェード（0.3秒）を自動適用します。<br />
+        ※ ローカルで直接開く（file://）と fetch 制限で読めないため、GitHub Pages またはローカルサーバ経由で確認してください。
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/test_battle_effects.js"></script>
+</body>
+</html>

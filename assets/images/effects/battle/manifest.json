@@ -1,0 +1,578 @@
+{
+  "packName": "pokemon_chaos_logos_battle_effects_pack",
+  "baseResolution": {
+    "width": 320,
+    "height": 240,
+    "aspectRatio": "4:3",
+    "scaling": "nearest-neighbor"
+  },
+  "engineTargetFps": 60,
+  "fadeDefaultSec": {
+    "fadeIn": 0.3,
+    "fadeOut": 0.3
+  },
+  "layerOrder": [
+    {
+      "layer": 1,
+      "name": "戦闘背景"
+    },
+    {
+      "layer": 2,
+      "name": "フィールドエフェクト"
+    },
+    {
+      "layer": 3,
+      "name": "ポケモンの影"
+    },
+    {
+      "layer": 4,
+      "name": "ポケモンスプライト"
+    },
+    {
+      "layer": 5,
+      "name": "天候エフェクト"
+    },
+    {
+      "layer": 6,
+      "name": "技エフェクト"
+    },
+    {
+      "layer": 7,
+      "name": "戦闘UI・HPバー・各種情報表示"
+    }
+  ],
+  "noteOnRenderMethod": "method='sprite' は全画面スプライトシート/連番PNG再生推奨。method='hybrid' はスプライトシート/連番PNGに加え、particles/ 内の単体粒子PNGを使ったプログラム制御方式にも対応。",
+  "effects": [
+    {
+      "id": "harsh_sunlight",
+      "nameJa": "にほんばれ",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/harsh_sunlight/spritesheet.png",
+      "framesDir": "weather/harsh_sunlight/frames/",
+      "frameFilePattern": "weather/harsh_sunlight/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/sun_mote.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.88,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_harsh_sunlight.gif"
+    },
+    {
+      "id": "rain",
+      "nameJa": "あめ",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/rain/spritesheet.png",
+      "framesDir": "weather/rain/frames/",
+      "frameFilePattern": "weather/rain/frames/frame_{00..11}.png",
+      "particlePaths": [
+        "particles/rain_drop.png",
+        "particles/rain_splash_sheet.png"
+      ],
+      "frameCount": 12,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 3,
+        "width": 1280,
+        "height": 720
+      },
+      "fps": 15,
+      "loop": true,
+      "loopDurationSec": 0.8,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.92,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_rain.gif"
+    },
+    {
+      "id": "sandstorm",
+      "nameJa": "すなあらし",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/sandstorm/spritesheet.png",
+      "framesDir": "weather/sandstorm/frames/",
+      "frameFilePattern": "weather/sandstorm/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/sand_grain.png",
+        "particles/sand_puff.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 16,
+      "loop": true,
+      "loopDurationSec": 1.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.88,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_sandstorm.gif"
+    },
+    {
+      "id": "hail",
+      "nameJa": "あられ",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/hail/spritesheet.png",
+      "framesDir": "weather/hail/frames/",
+      "frameFilePattern": "weather/hail/frames/frame_{00..11}.png",
+      "particlePaths": [
+        "particles/hail_chunk.png"
+      ],
+      "frameCount": 12,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 3,
+        "width": 1280,
+        "height": 720
+      },
+      "fps": 12,
+      "loop": true,
+      "loopDurationSec": 1.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.92,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_hail.gif"
+    },
+    {
+      "id": "snow",
+      "nameJa": "ゆき",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/snow/spritesheet.png",
+      "framesDir": "weather/snow/frames/",
+      "frameFilePattern": "weather/snow/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/snow_flake_sm.png",
+        "particles/snow_flake_lg.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.92,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_snow.gif"
+    },
+    {
+      "id": "fog",
+      "nameJa": "きり",
+      "category": "weather",
+      "method": "sprite",
+      "spritesheetPath": "weather/fog/spritesheet.png",
+      "framesDir": "weather/fog/frames/",
+      "frameFilePattern": "weather/fog/frames/frame_{00..15}.png",
+      "particlePaths": [],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.8,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_fog.gif"
+    },
+    {
+      "id": "darkness",
+      "nameJa": "くらやみ",
+      "category": "weather",
+      "method": "sprite",
+      "spritesheetPath": "weather/darkness/spritesheet.png",
+      "framesDir": "weather/darkness/frames/",
+      "frameFilePattern": "weather/darkness/frames/frame_{00..23}.png",
+      "particlePaths": [],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.86,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_darkness.gif"
+    },
+    {
+      "id": "dazzling_light",
+      "nameJa": "ひかり",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/dazzling_light/spritesheet.png",
+      "framesDir": "weather/dazzling_light/frames/",
+      "frameFilePattern": "weather/dazzling_light/frames/frame_{00..23}.png",
+      "particlePaths": [
+        "particles/light_mote.png"
+      ],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.86,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_dazzling_light.gif"
+    },
+    {
+      "id": "dense_fog",
+      "nameJa": "のうむ",
+      "category": "weather",
+      "method": "sprite",
+      "spritesheetPath": "weather/dense_fog/spritesheet.png",
+      "framesDir": "weather/dense_fog/frames/",
+      "frameFilePattern": "weather/dense_fog/frames/frame_{00..23}.png",
+      "particlePaths": [],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.88,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_dense_fog.gif"
+    },
+    {
+      "id": "ash",
+      "nameJa": "はい",
+      "category": "weather",
+      "method": "hybrid",
+      "spritesheetPath": "weather/ash/spritesheet.png",
+      "framesDir": "weather/ash/frames/",
+      "frameFilePattern": "weather/ash/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/ash_flake_dark.png",
+        "particles/ash_flake_mid.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 5,
+      "recommendedLayerName": "天候エフェクト",
+      "recommendedOpacity": 0.9,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/weather_ash.gif"
+    },
+    {
+      "id": "electric",
+      "nameJa": "エレキフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/electric/spritesheet.png",
+      "framesDir": "terrain/electric/frames/",
+      "frameFilePattern": "terrain/electric/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/electric_spark.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 12,
+      "loop": true,
+      "loopDurationSec": 1.333,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.94,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_electric.gif"
+    },
+    {
+      "id": "grassy",
+      "nameJa": "グラスフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/grassy/spritesheet.png",
+      "framesDir": "terrain/grassy/frames/",
+      "frameFilePattern": "terrain/grassy/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/grass_leaf.png",
+        "particles/grass_mote.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.94,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_grassy.gif"
+    },
+    {
+      "id": "psychic",
+      "nameJa": "サイコフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/psychic/spritesheet.png",
+      "framesDir": "terrain/psychic/frames/",
+      "frameFilePattern": "terrain/psychic/frames/frame_{00..23}.png",
+      "particlePaths": [
+        "particles/psychic_mote.png"
+      ],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.92,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_psychic.gif"
+    },
+    {
+      "id": "misty",
+      "nameJa": "ミストフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/misty/spritesheet.png",
+      "framesDir": "terrain/misty/frames/",
+      "frameFilePattern": "terrain/misty/frames/frame_{00..23}.png",
+      "particlePaths": [
+        "particles/mist_mote.png"
+      ],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.92,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_misty.gif"
+    },
+    {
+      "id": "frost",
+      "nameJa": "フロストフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/frost/spritesheet.png",
+      "framesDir": "terrain/frost/frames/",
+      "frameFilePattern": "terrain/frost/frames/frame_{00..15}.png",
+      "particlePaths": [
+        "particles/frost_crystal.png",
+        "particles/frost_glint.png"
+      ],
+      "frameCount": 16,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 4,
+        "rows": 4,
+        "width": 1280,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 2.0,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.94,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_frost.gif"
+    },
+    {
+      "id": "metal",
+      "nameJa": "メタルフィールド",
+      "category": "terrain",
+      "method": "hybrid",
+      "spritesheetPath": "terrain/metal/spritesheet.png",
+      "framesDir": "terrain/metal/frames/",
+      "frameFilePattern": "terrain/metal/frames/frame_{00..23}.png",
+      "particlePaths": [
+        "particles/metal_glint.png"
+      ],
+      "frameCount": 24,
+      "frameWidth": 320,
+      "frameHeight": 240,
+      "sheetGrid": {
+        "cols": 6,
+        "rows": 4,
+        "width": 1920,
+        "height": 960
+      },
+      "fps": 8,
+      "loop": true,
+      "loopDurationSec": 3.0,
+      "recommendedLayer": 2,
+      "recommendedLayerName": "フィールドエフェクト",
+      "recommendedOpacity": 0.94,
+      "fadeInSec": 0.3,
+      "fadeOutSec": 0.3,
+      "scaling": "nearest-neighbor",
+      "previewGif": "previews/gifs/terrain_metal.gif"
+    }
+  ],
+  "standaloneParticles": [
+    "particles/ash_flake_dark.png",
+    "particles/ash_flake_mid.png",
+    "particles/electric_spark.png",
+    "particles/frost_crystal.png",
+    "particles/frost_glint.png",
+    "particles/grass_leaf.png",
+    "particles/grass_mote.png",
+    "particles/hail_chunk.png",
+    "particles/light_mote.png",
+    "particles/metal_glint.png",
+    "particles/mist_mote.png",
+    "particles/psychic_mote.png",
+    "particles/rain_drop.png",
+    "particles/rain_splash_sheet.png",
+    "particles/sand_grain.png",
+    "particles/sand_puff.png",
+    "particles/snow_flake_lg.png",
+    "particles/snow_flake_sm.png",
+    "particles/sun_mote.png"
+  ],
+  "previews": {
+    "weatherComparisonBoard": "previews/01_weather_comparison_board.png",
+    "terrainComparisonBoard": "previews/02_terrain_comparison_board.png",
+    "v4IntegrationMockup": "previews/03_v4_integration_mockup.png",
+    "simultaneousComboMockup": "previews/04_simultaneous_combo_mockup.png",
+    "comboGifs": [
+      "previews/gifs/combo_rain_electric.gif",
+      "previews/gifs/combo_snow_frost.gif",
+      "previews/gifs/combo_darkness_metal.gif",
+      "previews/gifs/combo_dazzling_light_psychic.gif",
+      "previews/gifs/combo_dense_fog_misty.gif",
+      "previews/gifs/combo_ash_grassy.gif"
+    ]
+  }
+}
