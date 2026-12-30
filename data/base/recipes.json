@@ -1,0 +1,60 @@
+{
+  "craft_super_potion": {
+    "id": "craft_super_potion",
+    "name": "いいキズぐすり調合",
+    "ingredients": [
+      { "itemId": "potion", "count": 2 }
+    ],
+    "result": { "itemId": "super_potion", "count": 1 },
+    "cost": 0,
+    "unlockFlag": null,
+    "description": "キズぐすり2個を調合して、いいキズぐすりを作る。"
+  },
+  "craft_hyper_potion": {
+    "id": "craft_hyper_potion",
+    "name": "すごいキズぐすり調合",
+    "ingredients": [
+      { "itemId": "super_potion", "count": 2 }
+    ],
+    "result": { "itemId": "hyper_potion", "count": 1 },
+    "cost": 0,
+    "unlockFlag": null,
+    "description": "いいキズぐすり2個を調合して、すごいキズぐすりを作る。"
+  },
+  "craft_full_heal": {
+    "id": "craft_full_heal",
+    "name": "なんでもなおし調合",
+    "ingredients": [
+      { "itemId": "antidote", "count": 1 },
+      { "itemId": "paralyze_heal", "count": 1 },
+      { "itemId": "burn_heal", "count": 1 }
+    ],
+    "result": { "itemId": "full_heal", "count": 1 },
+    "cost": 0,
+    "unlockFlag": null,
+    "description": "どくけし・まひなおし・やけどなおしを合わせて、なんでもなおしにまとめる。"
+  },
+  "craft_great_ball": {
+    "id": "craft_great_ball",
+    "name": "スーパーボール改造",
+    "ingredients": [
+      { "itemId": "poke_ball", "count": 3 }
+    ],
+    "result": { "itemId": "great_ball", "count": 1 },
+    "cost": 0,
+    "unlockFlag": null,
+    "description": "モンスターボール3個を組み替えて、スーパーボールを作る。"
+  },
+  "craft_revive": {
+    "id": "craft_revive",
+    "name": "げんきのかけら調合",
+    "ingredients": [
+      { "itemId": "super_potion", "count": 1 },
+      { "itemId": "sitrus_berry", "count": 2 }
+    ],
+    "result": { "itemId": "revive", "count": 1 },
+    "cost": 200,
+    "unlockFlag": null,
+    "description": "いいキズぐすりとオボンのみ2個を調合して、げんきのかけらを作る。"
+  }
+}

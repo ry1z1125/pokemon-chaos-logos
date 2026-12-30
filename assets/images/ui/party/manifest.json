@@ -1,0 +1,1086 @@
+{
+  "packName": "pokemon_chaos_logos_party_ui_pack",
+  "project": "ポケットモンスター カオス／ロゴス",
+  "screenType": "party_screen",
+  "logicalResolution": {
+    "width": 320,
+    "height": 569,
+    "displayScale": 2,
+    "displayWidth": 640,
+    "displayHeight": 1138
+  },
+  "layoutSplit": {
+    "topScreen": {
+      "x": 0,
+      "y": 0,
+      "width": 640,
+      "height": 398,
+      "ratioPercent": 35
+    },
+    "dividerBar": {
+      "x": 0,
+      "y": 398,
+      "width": 640,
+      "height": 8
+    },
+    "bottomScreen": {
+      "x": 0,
+      "y": 406,
+      "width": 640,
+      "height": 732,
+      "ratioPercent": 65
+    }
+  },
+  "topActionMenu": {
+    "normalActions": [
+      "summary",
+      "reorder",
+      "item",
+      "use_item"
+    ],
+    "battleActions": [
+      "switch",
+      "summary"
+    ],
+    "buttonWidth": 232,
+    "buttonHeight": 74,
+    "gap": 12,
+    "origin": {
+      "x": 384,
+      "y": 30
+    },
+    "note": "ひでんわざボタンは廃止済み。もどる／キャンセルは画面最下部の専用ボタンへ統一。"
+  },
+  "bottomBackButton": {
+    "x": 16,
+    "y": 1064,
+    "width": 608,
+    "height": 62,
+    "normalAsset": "buttons/btn_bottom_back_normal.png",
+    "pressedAsset": "buttons/btn_bottom_back_pressed.png",
+    "iconAsset": "icons/actions/icon_action_back.png"
+  },
+  "spriteStandards": {
+    "partyIcon": {
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 2,
+      "spritesheetWidth": 64,
+      "spritesheetHeight": 32,
+      "normalFps": 4,
+      "selectedFps": 8,
+      "faintedBehavior": "static_desaturated",
+      "anchor": {
+        "x": 16,
+        "y": 32,
+        "name": "bottom-center"
+      },
+      "scaling": "nearest-neighbor",
+      "displayScale": 2
+    },
+    "topFrontSprite": {
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "anchor": {
+        "x": 48,
+        "y": 96,
+        "name": "bottom-center"
+      },
+      "fixedStagePosition": {
+        "x": 94,
+        "y": 82,
+        "displayWidth": 192,
+        "displayHeight": 192
+      },
+      "scaling": "nearest-neighbor",
+      "displayScale": 2
+    },
+    "actionIcon": {
+      "width": 18,
+      "height": 18,
+      "scaling": "nearest-neighbor",
+      "displayScale": 2
+    }
+  },
+  "partyCardGrid": {
+    "columns": 1,
+    "rows": 6,
+    "cardWidth": 608,
+    "cardHeight": 92,
+    "logicalHeight": 46,
+    "gap": 8,
+    "logicalGap": 4,
+    "origin": {
+      "x": 16,
+      "y": 462
+    },
+    "slots": {
+      "iconBox": {
+        "x": 18,
+        "y": 12,
+        "width": 64,
+        "height": 64,
+        "anchor": "bottom-center"
+      },
+      "nameText": {
+        "x": 104,
+        "y": 27,
+        "maxTotalWidthWithGender": 278
+      },
+      "genderIcon": {
+        "placement": "inline-right-of-name",
+        "gapPx": 7,
+        "width": 20,
+        "height": 20
+      },
+      "levelText": {
+        "x": 458,
+        "y": 27,
+        "align": "right"
+      },
+      "hpBarBg": {
+        "x": 104,
+        "y": 52,
+        "width": 230,
+        "height": 20
+      },
+      "hpBarFill": {
+        "x": 144,
+        "y": 56,
+        "maxWidth": 184,
+        "height": 12
+      },
+      "hpNumericText": {
+        "x": 458,
+        "y": 62,
+        "align": "right"
+      },
+      "rightTopSlot": {
+        "x": 480,
+        "y": 12,
+        "width": 112,
+        "height": 28
+      },
+      "rightBottomStatusSlot": {
+        "x": 480,
+        "y": 48,
+        "width": 68,
+        "height": 26
+      },
+      "rightBottomItemSlot": {
+        "x": 560,
+        "y": 46,
+        "width": 30,
+        "height": 30
+      }
+    }
+  },
+  "assets": {
+    "backgrounds": [
+      {
+        "id": "bg_party_screen_full",
+        "path": "backgrounds/bg_party_screen_full.png",
+        "width": 640,
+        "height": 1138,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち画面全体背景",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "bg_top_screen",
+        "path": "backgrounds/bg_top_screen.png",
+        "width": 640,
+        "height": 398,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面背景（35%）",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "bg_bottom_screen",
+        "path": "backgrounds/bg_bottom_screen.png",
+        "width": 640,
+        "height": 732,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "下画面背景（65%）",
+        "state": "default",
+        "anchor": "top-left"
+      }
+    ],
+    "panels": [
+      {
+        "id": "panel_top_info",
+        "path": "panels/panel_top_info.png",
+        "width": 348,
+        "height": 370,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面左：選択ポケモン情報パネル",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "panel_top_actions",
+        "path": "panels/panel_top_actions.png",
+        "width": 248,
+        "height": 370,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右：常時操作メニューパネル",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "panel_divider_bar",
+        "path": "panels/panel_divider_bar.png",
+        "width": 640,
+        "height": 8,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上下画面区切りバー",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "panel_status_banner_normal",
+        "path": "panels/panel_status_banner_normal.png",
+        "width": 608,
+        "height": 40,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "下画面ガイドバナー（通常）",
+        "state": "normal",
+        "anchor": "top-left"
+      },
+      {
+        "id": "panel_status_banner_reorder",
+        "path": "panels/panel_status_banner_reorder.png",
+        "width": 608,
+        "height": 40,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "下画面ガイドバナー（並び替え中）",
+        "state": "reorder",
+        "anchor": "top-left"
+      },
+      {
+        "id": "panel_status_banner_battle",
+        "path": "panels/panel_status_banner_battle.png",
+        "width": 608,
+        "height": 40,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "下画面ガイドバナー（戦闘中）",
+        "state": "battle",
+        "anchor": "top-left"
+      },
+      {
+        "id": "sprite_pedestal_top",
+        "path": "panels/sprite_pedestal_top.png",
+        "width": 224,
+        "height": 56,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面スプライト下台座",
+        "state": "default",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "hp_bar_bg",
+        "path": "panels/hp_bar_bg.png",
+        "width": 230,
+        "height": 20,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "HPバー背景フレーム",
+        "state": "default",
+        "anchor": "top-left"
+      },
+      {
+        "id": "hp_bar_fill_green",
+        "path": "panels/hp_bar_fill_green.png",
+        "width": 184,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "HPゲージ（緑・中央黒線なし）",
+        "state": "green",
+        "anchor": "top-left"
+      },
+      {
+        "id": "hp_bar_fill_yellow",
+        "path": "panels/hp_bar_fill_yellow.png",
+        "width": 184,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "HPゲージ（黄・中央黒線なし）",
+        "state": "yellow",
+        "anchor": "top-left"
+      },
+      {
+        "id": "hp_bar_fill_red",
+        "path": "panels/hp_bar_fill_red.png",
+        "width": 184,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "HPゲージ（赤・中央黒線なし）",
+        "state": "red",
+        "anchor": "top-left"
+      },
+      {
+        "id": "hp_bar_fill_empty",
+        "path": "panels/hp_bar_fill_empty.png",
+        "width": 184,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "HPゲージ（空・HP0）",
+        "state": "empty",
+        "anchor": "top-left"
+      }
+    ],
+    "cards": [
+      {
+        "id": "card_normal",
+        "path": "cards/card_normal.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "normal",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_selected",
+        "path": "cards/card_selected.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "selected",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_pressed",
+        "path": "cards/card_pressed.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "pressed",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_fainted",
+        "path": "cards/card_fainted.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "fainted",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_status",
+        "path": "cards/card_status.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "status",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_empty",
+        "path": "cards/card_empty.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "empty",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_swap_source",
+        "path": "cards/card_swap_source.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "swap_source",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_swap_target",
+        "path": "cards/card_swap_target.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "swap_target",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_battle_active",
+        "path": "cards/card_battle_active.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "battle_active",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_switchable",
+        "path": "cards/card_switchable.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "switchable",
+        "anchor": "top-left"
+      },
+      {
+        "id": "card_unswitchable",
+        "path": "cards/card_unswitchable.png",
+        "width": 608,
+        "height": 92,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "手持ち一覧カード背景（文字・スプライト分離）",
+        "state": "unswitchable",
+        "anchor": "top-left"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "btn_action_normal",
+        "path": "buttons/btn_action_normal.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "normal",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_selected",
+        "path": "buttons/btn_action_selected.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "selected",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_pressed",
+        "path": "buttons/btn_action_pressed.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "pressed",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_disabled",
+        "path": "buttons/btn_action_disabled.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "disabled",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_primary_normal",
+        "path": "buttons/btn_action_primary_normal.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "primary_normal",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_primary_selected",
+        "path": "buttons/btn_action_primary_selected.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "primary_selected",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_action_primary_pressed",
+        "path": "buttons/btn_action_primary_pressed.png",
+        "width": 232,
+        "height": 74,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "上画面右・操作ボタン背景（文字分離）",
+        "state": "primary_pressed",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_bottom_back_normal",
+        "path": "buttons/btn_bottom_back_normal.png",
+        "width": 608,
+        "height": 62,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "画面最下部・戻る／キャンセルボタン背景",
+        "state": "normal",
+        "anchor": "top-left"
+      },
+      {
+        "id": "btn_bottom_back_pressed",
+        "path": "buttons/btn_bottom_back_pressed.png",
+        "width": 608,
+        "height": 62,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "画面最下部・戻る／キャンセルボタン背景",
+        "state": "pressed",
+        "anchor": "top-left"
+      }
+    ],
+    "actionIcons": [
+      {
+        "id": "icon_action_summary",
+        "path": "icons/actions/icon_action_summary.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（summary）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_reorder",
+        "path": "icons/actions/icon_action_reorder.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（reorder）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_item",
+        "path": "icons/actions/icon_action_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（item）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_use_item",
+        "path": "icons/actions/icon_action_use_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（use_item）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_switch",
+        "path": "icons/actions/icon_action_switch.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（switch）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_give_item",
+        "path": "icons/actions/icon_action_give_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（give_item）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_take_item",
+        "path": "icons/actions/icon_action_take_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（take_item）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_swap_item",
+        "path": "icons/actions/icon_action_swap_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（swap_item）",
+        "state": "default",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_action_back",
+        "path": "icons/actions/icon_action_back.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "操作用18×18ドットアイコン（back）",
+        "state": "default",
+        "anchor": "center"
+      }
+    ],
+    "indicators": [
+      {
+        "id": "icon_gender_male",
+        "path": "icons/indicators/icon_gender_male.png",
+        "width": 12,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "性別アイコン（♂・名前のすぐ右横に配置）",
+        "state": "male",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_gender_female",
+        "path": "icons/indicators/icon_gender_female.png",
+        "width": 12,
+        "height": 12,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "性別アイコン（♀・名前のすぐ右横に配置）",
+        "state": "female",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_held_item",
+        "path": "icons/indicators/icon_held_item.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "持ち物所持インジケータ",
+        "state": "held",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_battle_active",
+        "path": "icons/indicators/icon_battle_active.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "戦闘中ポケモン専用マーク",
+        "state": "battle_active",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_swap_source",
+        "path": "icons/indicators/icon_swap_source.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "並び替え元マーク",
+        "state": "swap_source",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_swap_target",
+        "path": "icons/indicators/icon_swap_target.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "並び替え先マーク",
+        "state": "swap_target",
+        "anchor": "center"
+      },
+      {
+        "id": "icon_unswitchable_lock",
+        "path": "icons/indicators/icon_unswitchable_lock.png",
+        "width": 18,
+        "height": 18,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "交代不可ロックマーク",
+        "state": "unswitchable",
+        "anchor": "center"
+      },
+      {
+        "id": "pill_tag_battle_active",
+        "path": "icons/indicators/pill_tag_battle_active.png",
+        "width": 112,
+        "height": 28,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態タグピル背景（文字分離・battle_active）",
+        "state": "battle_active",
+        "anchor": "center"
+      },
+      {
+        "id": "pill_tag_switchable",
+        "path": "icons/indicators/pill_tag_switchable.png",
+        "width": 112,
+        "height": 28,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態タグピル背景（文字分離・switchable）",
+        "state": "switchable",
+        "anchor": "center"
+      },
+      {
+        "id": "pill_tag_unswitchable",
+        "path": "icons/indicators/pill_tag_unswitchable.png",
+        "width": 112,
+        "height": 28,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態タグピル背景（文字分離・unswitchable）",
+        "state": "unswitchable",
+        "anchor": "center"
+      },
+      {
+        "id": "pill_tag_swap_source",
+        "path": "icons/indicators/pill_tag_swap_source.png",
+        "width": 112,
+        "height": 28,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態タグピル背景（文字分離・swap_source）",
+        "state": "swap_source",
+        "anchor": "center"
+      },
+      {
+        "id": "pill_tag_swap_target",
+        "path": "icons/indicators/pill_tag_swap_target.png",
+        "width": 112,
+        "height": 28,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態タグピル背景（文字分離・swap_target）",
+        "state": "swap_target",
+        "anchor": "center"
+      },
+      {
+        "id": "status_psn",
+        "path": "icons/indicators/status_psn.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（psn）",
+        "state": "psn",
+        "anchor": "center"
+      },
+      {
+        "id": "status_tox",
+        "path": "icons/indicators/status_tox.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（tox）",
+        "state": "tox",
+        "anchor": "center"
+      },
+      {
+        "id": "status_par",
+        "path": "icons/indicators/status_par.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（par）",
+        "state": "par",
+        "anchor": "center"
+      },
+      {
+        "id": "status_brn",
+        "path": "icons/indicators/status_brn.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（brn）",
+        "state": "brn",
+        "anchor": "center"
+      },
+      {
+        "id": "status_frz",
+        "path": "icons/indicators/status_frz.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（frz）",
+        "state": "frz",
+        "anchor": "center"
+      },
+      {
+        "id": "status_slp",
+        "path": "icons/indicators/status_slp.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（slp）",
+        "state": "slp",
+        "anchor": "center"
+      },
+      {
+        "id": "status_fnt",
+        "path": "icons/indicators/status_fnt.png",
+        "width": 68,
+        "height": 26,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "状態異常バッジ（fnt）",
+        "state": "fnt",
+        "anchor": "center"
+      }
+    ],
+    "sampleSprites": [
+      {
+        "id": "sample_party_regnion",
+        "path": "previews/sample_sprites/party_001_regnion_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（レグニオン）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_party_luminaga",
+        "path": "previews/sample_sprites/party_002_luminaga_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（ルミナーガ）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_party_voidras",
+        "path": "previews/sample_sprites/party_003_voidras_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（ヴォイドラス）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_party_chronova",
+        "path": "previews/sample_sprites/party_004_chronova_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（クロノヴァ）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_party_ignivein",
+        "path": "previews/sample_sprites/party_005_ignivein_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（イグニヴェイン）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_party_glacias",
+        "path": "previews/sample_sprites/party_006_glacias_64x32.png",
+        "width": 64,
+        "height": 32,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用デフォルメ手持ちアイコン（グラシアス）",
+        "state": "sample",
+        "anchor": "bottom-center",
+        "animation": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "frames": 2,
+          "fpsNormal": 4,
+          "fpsSelected": 8,
+          "loop": true
+        }
+      },
+      {
+        "id": "sample_front_regnion",
+        "path": "previews/sample_sprites/front_001_regnion_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（レグニオン）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "sample_front_luminaga",
+        "path": "previews/sample_sprites/front_002_luminaga_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（ルミナーガ）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "sample_front_voidras",
+        "path": "previews/sample_sprites/front_003_voidras_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（ヴォイドラス）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "sample_front_chronova",
+        "path": "previews/sample_sprites/front_004_chronova_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（クロノヴァ）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "sample_front_ignivein",
+        "path": "previews/sample_sprites/front_005_ignivein_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（イグニヴェイン）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      },
+      {
+        "id": "sample_front_glacias",
+        "path": "previews/sample_sprites/front_006_glacias_96x96.png",
+        "width": 96,
+        "height": 96,
+        "format": "PNG",
+        "transparent": true,
+        "usage": "確認用上画面正面スプライト（グラシアス）",
+        "state": "sample",
+        "anchor": "bottom-center"
+      }
+    ]
+  },
+  "previews": {
+    "integratedBoard": "previews/board_01_normal_battle_integrated.png",
+    "cardStatesBoard": "previews/board_02_card_states_comparison.png",
+    "buttonsIconsBoard": "previews/board_03_buttons_icons_comparison.png",
+    "all10MockupsBoard": "previews/board_04_all_10_mockups_overview.png",
+    "partyIconAnimGif": "previews/anim_party_icons_preview.gif",
+    "mockups": [
+      "previews/mockups/01_normal_6_pokemon.png",
+      "previews/mockups/02_party_3_pokemon.png",
+      "previews/mockups/03_selection_changed.png",
+      "previews/mockups/04_mixed_status_fainted_items.png",
+      "previews/mockups/05_reordering_party.png",
+      "previews/mockups/06_held_item_menu.png",
+      "previews/mockups/07_use_item_menu.png",
+      "previews/mockups/08_battle_switch_screen.png",
+      "previews/mockups/09_battle_unswitchable.png",
+      "previews/mockups/10_stress_long_name_3digit_hp.png"
+    ]
+  }
+}

@@ -1,5 +1,318 @@
 {
-  "soul_lens": { "id": "soul_lens", "name": "ソウルレンズ", "consumable": true, "description": "HP満タン時に攻撃バーストを使うと威力1.5倍になる。" },
-  "break_guard": { "id": "break_guard", "name": "ブレイクガード", "consumable": true, "description": "相手の攻撃バーストのダメージを半減し、急所とまもる貫通ダメージを無効化する。" },
-  "nebari_band": { "id": "nebari_band", "name": "ねばりのバンド", "consumable": true, "description": "HP赤ゲージ（1/3以下）の時、相手の先制技を1度だけ無効化する。" }
+  "soul_lens": {
+    "id": "soul_lens",
+    "name": "ソウルレンズ",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 0,
+    "description": "HP満タン時に攻撃バーストを使うと威力1.5倍になる（1回使い切り）。",
+    "battleHook": "burst_full_hp_power_1_5"
+  },
+  "break_guard": {
+    "id": "break_guard",
+    "name": "ブレイクガード",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 0,
+    "description": "相手の攻撃バーストのダメージを半減し、急所とまもる貫通ダメージを無効化する（1回使い切り）。",
+    "battleHook": "burst_damage_0_5_no_crit_no_protect_chip"
+  },
+  "nebari_band": {
+    "id": "nebari_band",
+    "name": "ねばりのバンド",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 0,
+    "description": "HP赤ゲージ（1/3以下）のとき、相手の先制技（優先度+1以上）を1度だけ無効化する（1回使い切り）。",
+    "battleHook": "red_gauge_block_priority_once"
+  },
+  "heat_rock": {
+    "id": "heat_rock",
+    "name": "あついいわ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候を「にほんばれ」にすると持続が8ターンになる。",
+    "effect": { "extendsWeather": "sun", "turns": 8 }
+  },
+  "damp_rock": {
+    "id": "damp_rock",
+    "name": "しめったいわ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候を「あめ」にすると持続が8ターンになる。",
+    "effect": { "extendsWeather": "rain", "turns": 8 }
+  },
+  "smooth_rock": {
+    "id": "smooth_rock",
+    "name": "さらさらいわ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候を「すなあらし」にすると持続が8ターンになる。",
+    "effect": { "extendsWeather": "sand", "turns": 8 }
+  },
+  "icy_rock": {
+    "id": "icy_rock",
+    "name": "つめたいいわ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候を「ゆき」にすると持続が8ターンになる（あられ非対応）。",
+    "effect": { "extendsWeather": "snow", "turns": 8 }
+  },
+  "terrain_extender": {
+    "id": "terrain_extender",
+    "name": "グランドコート",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "展開したフィールド（全6種）の持続が8ターンになる。",
+    "effect": { "extendsTerrain": "all", "turns": 8 }
+  },
+  "leftovers": {
+    "id": "leftovers",
+    "name": "たべのこし",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "毎ターン終了時に最大HPの1/16回復する（降灰下では1/32に半減）。",
+    "battleHook": "onTurnEnd_heal_1_16"
+  },
+  "black_sludge": {
+    "id": "black_sludge",
+    "name": "くろいヘドロ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "どくタイプは毎ターン最大HPの1/16回復（降灰下では1/32に半減）、それ以外は1/8ダメージを受ける。",
+    "battleHook": "onTurnEnd_poison_heal_or_chip"
+  },
+  "focus_sash": {
+    "id": "focus_sash",
+    "name": "きあいのタスキ",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 4000,
+    "description": "HP満タンのとき、ひんしになるダメージを受けてもHP1で耐える（1回使い切り）。",
+    "battleHook": "survive_ohko_from_full_hp"
+  },
+  "choice_band": {
+    "id": "choice_band",
+    "name": "こだわりハチマキ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "攻撃が1.5倍になるが同じ技しか出せなくなる（バースト発動ターンのみ技固定を一時無視）。",
+    "battleHook": "choice_atk_1_5_lock"
+  },
+  "choice_specs": {
+    "id": "choice_specs",
+    "name": "こだわりメガネ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "特攻が1.5倍になるが同じ技しか出せなくなる（バースト発動ターンのみ技固定を一時無視）。",
+    "battleHook": "choice_spa_1_5_lock"
+  },
+  "choice_scarf": {
+    "id": "choice_scarf",
+    "name": "こだわりスカーフ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "素早さが1.5倍になるが同じ技しか出せなくなる（バースト発動ターンのみ技固定を一時無視）。",
+    "battleHook": "choice_spe_1_5_lock"
+  },
+  "assault_vest": {
+    "id": "assault_vest",
+    "name": "とつげきチョッキ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "特防が1.5倍になるが変化技を出せなくなる（ソウル・リカバーも使用不可）。",
+    "battleHook": "spd_1_5_block_status_and_recover"
+  },
+  "life_orb": {
+    "id": "life_orb",
+    "name": "いのちのたま",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "技の威力が1.3倍になるが、攻撃後に最大HPの1/10ダメージを受ける。",
+    "battleHook": "move_power_1_3_recoil_1_10"
+  },
+  "clear_charm": {
+    "id": "clear_charm",
+    "name": "クリアチャーム",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "場や接地条件に関わらず、相手から能力を下げられない。",
+    "battleHook": "block_enemy_stat_drop"
+  },
+  "covert_cloak": {
+    "id": "covert_cloak",
+    "name": "おんみつマント",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候や接地条件に関わらず、相手の技の追加効果を受けない。",
+    "battleHook": "block_enemy_secondary_effects"
+  },
+  "safety_goggles": {
+    "id": "safety_goggles",
+    "name": "ぼうじんゴーグル",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "天候による定数ダメージと、粉・胞子系の技を無効化する。",
+    "battleHook": "immune_powder_and_weather_chip"
+  },
+  "air_balloon": {
+    "id": "air_balloon",
+    "name": "ふうせん",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 4000,
+    "description": "攻撃を受けるまで浮遊扱いとなり、じめん技やフィールドの影響を受けない。",
+    "battleHook": "ungrounded_until_hit"
+  },
+  "iron_ball": {
+    "id": "iron_ball",
+    "name": "くろいてっきゅう",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "素早さが半分になり、ひこうタイプやふゆうでも接地扱いになる。",
+    "battleHook": "force_grounded_and_spe_0_5"
+  },
+  "quick_claw": {
+    "id": "quick_claw",
+    "name": "せんせいのツメ",
+    "category": "battle_item",
+    "consumable": false,
+    "price": 4000,
+    "description": "同優先度内で先に行動することがある（ソウル・バーストが常に優先）。",
+    "battleHook": "chance_priority_within_bracket"
+  },
+  "custap_berry": {
+    "id": "custap_berry",
+    "name": "イバンのみ",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 200,
+    "description": "HP1/4以下になると1度だけ同優先度内で先に行動できる（ソウル・バーストが常に優先）。",
+    "battleHook": "low_hp_priority_within_bracket_once"
+  },
+  "sitrus_berry": {
+    "id": "sitrus_berry",
+    "name": "オボンのみ",
+    "category": "battle_item",
+    "consumable": true,
+    "price": 200,
+    "description": "HPが半分以下になると最大HPの1/4回復する（降灰下では半減）。",
+    "effect": { "type": "heal_ratio", "triggerHpRatio": 0.5, "value": 0.25 },
+    "battleHook": "onHalfHp_heal_1_4"
+  },
+  "potion": {
+    "id": "potion",
+    "name": "キズぐすり",
+    "category": "medicine",
+    "consumable": true,
+    "price": 200,
+    "description": "ポケモンのHPを20回復する。",
+    "effect": { "type": "heal_hp", "value": 20 }
+  },
+  "super_potion": {
+    "id": "super_potion",
+    "name": "いいキズぐすり",
+    "category": "medicine",
+    "consumable": true,
+    "price": 700,
+    "description": "ポケモンのHPを60回復する。",
+    "effect": { "type": "heal_hp", "value": 60 }
+  },
+  "hyper_potion": {
+    "id": "hyper_potion",
+    "name": "すごいキズぐすり",
+    "category": "medicine",
+    "consumable": true,
+    "price": 1500,
+    "description": "ポケモンのHPを120回復する。",
+    "effect": { "type": "heal_hp", "value": 120 }
+  },
+  "antidote": {
+    "id": "antidote",
+    "name": "どくけし",
+    "category": "medicine",
+    "consumable": true,
+    "price": 200,
+    "description": "ポケモンのどく・もうどく状態を回復する。",
+    "effect": { "type": "cure_status", "target": ["psn", "tox"] }
+  },
+  "paralyze_heal": {
+    "id": "paralyze_heal",
+    "name": "まひなおし",
+    "category": "medicine",
+    "consumable": true,
+    "price": 200,
+    "description": "ポケモンのまひ状態を回復する。",
+    "effect": { "type": "cure_status", "target": ["par"] }
+  },
+  "burn_heal": {
+    "id": "burn_heal",
+    "name": "やけどなおし",
+    "category": "medicine",
+    "consumable": true,
+    "price": 200,
+    "description": "ポケモンのやけど状態を回復する。",
+    "effect": { "type": "cure_status", "target": ["brn"] }
+  },
+  "full_heal": {
+    "id": "full_heal",
+    "name": "なんでもなおし",
+    "category": "medicine",
+    "consumable": true,
+    "price": 400,
+    "description": "ポケモンの状態異常をすべて回復する。",
+    "effect": { "type": "cure_status", "target": "all" }
+  },
+  "revive": {
+    "id": "revive",
+    "name": "げんきのかけら",
+    "category": "medicine",
+    "consumable": true,
+    "price": 2000,
+    "description": "ひんしになったポケモンをHP半分で復活させる。",
+    "effect": { "type": "revive_ratio", "value": 0.5 }
+  },
+  "poke_ball": {
+    "id": "poke_ball",
+    "name": "モンスターボール",
+    "category": "ball",
+    "consumable": true,
+    "price": 200,
+    "description": "野生のポケモンを捕まえるための標準的なボール。",
+    "effect": { "type": "catch", "rate": 1.0 }
+  },
+  "great_ball": {
+    "id": "great_ball",
+    "name": "スーパーボール",
+    "category": "ball",
+    "consumable": true,
+    "price": 600,
+    "description": "モンスターボールより少し捕まえやすいボール。",
+    "effect": { "type": "catch", "rate": 1.5 }
+  },
+  "ultra_ball": {
+    "id": "ultra_ball",
+    "name": "ハイパーボール",
+    "category": "ball",
+    "consumable": true,
+    "price": 800,
+    "description": "スーパーボールよりさらに捕まえやすい高性能なボール。",
+    "effect": { "type": "catch", "rate": 2.0 }
+  }
 }

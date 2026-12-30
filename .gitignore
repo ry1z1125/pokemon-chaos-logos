@@ -19,7 +19,11 @@ analysis/
 secrets/
 *.local.json
 
-# 未公開DLC・配布コード（別配信・非公開管理にする場合）
+# 公開不要の開発プレビュー・UI参照ボード
+previews/
+docs/ui_reference/
+
+# 未公開DLC／配布コードのローカル作業用（別配信・非公開管理にする場合）
 data/dlc1/
 data/dlc2/
 data/gifts/
